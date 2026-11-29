@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Etiqueta esencial para que la web se adapte a móviles y tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodalty | Conservación Preventiva de Carreteras (Cero CapEx)</title>
+    <!-- Enlace a nuestra hoja de estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN PRINCIPAL -->
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <!-- Marca / Logo con imagen -->
+            <a href="#inicio" class="logo">
+                <img src="LogoRodalty.png" alt="Logo de RODALTY">
+            </a>
+            
+            <!-- Menú de navegación con enlaces a secciones de la misma página -->
+            <nav class="menu">
+                <a href="#inicio">Inicio</a>
+                <a href="#datos">Triaje</a>
+                <a href="rutas.html">Mapa y rutas</a>
+            </nav>
+
+            <!-- Botón principal de acción -->
+            <a href="#contacto" class="btn btn-primario">Mi cuenta</a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <!-- SECCIÓN HERO (#inicio): Primera impresión y propuesta de valor -->
+        <section id="inicio" class="hero">
+            <div class="contenedor hero-grid">
+                
+                <!-- Columna izquierda: Mensaje y botones -->
+                <div class="hero-texto">
+                    <span class="etiqueta">Ministerio de Transportes - Madrid</span>
+                    <h1>8 daños críticos esperan asignación en Madrid</h1>
+                    <p>
+                        RODALTY ha detectado y planificado las reparaciones viales según la prioridad 
+                        de cada incidencia, optimizando las rutas de las cuadrillas disponibles.
+                    </p>
+                    <div class="hero-botones">
+                        <a href="#datos" class="btn btn-primario">Incidencias abiertas</a>
+                        <a href="#Reparación" class="btn btn-secundario">Cuadrillas disponibles</a>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Visor interactivo de cámaras de transporte -->
+                <div class="hero-visual">
+                    <div class="tarjeta-panel">
+                        <!-- Cabecera estilo ventana con botones para cambiar de cámara -->
+                        <div class="panel-cabecera">
+                            <div class="camaras-botones">
+                                <button type="button" class="btn-camara activo" onclick="cambiarCamara('Camara1.jpg', 'Autobus Urbano L-27 - A-42 Km 14.2', this)">
+                                    Cámara 1 (Bus 27)
+                                </button>
+                                <button type="button" class="btn-camara" onclick="cambiarCamara('Camara2.jpg', 'Flota Logistica - M-50 Km 28.0', this)">
+                                    Cámara 2 (Camión 3)
+                                </button>
+                                <button type="button" class="btn-camara" onclick="cambiarCamara('Camara3.jpg', 'Vehiculo Conectado - N-II Km 09.5', this)">
+                                    Cámara 3 (Vehículo 5)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cuerpo del visor donde se muestra la imagen seleccionada -->
+                        <div class="visor-camara">
+                            <img id="imagen-camara" 
+                                 src="Camara1.jpg" 
+                                 alt="Vista de cámara de transporte en carretera">
+                            
+                            <!-- Pie informativo sobre la cámara activa -->
+                            <div class="info-camara">
+                                <span class="indicador-vivo">● EN VIVO</span>
+                                <span id="texto-camara">Autobus Urbano L-27 - A-42 Km 14.2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BARRA DE MÉTRICAS CLAVE -->
+        <section id="beneficios" class="metricas">
+            <div class="contenedor metricas-grid">
+                <div class="metrica-item">
+                    <h2>Detección</h2>
+                    <p>Visión artificial multiclase</p>
+                </div>
+                <div class="metrica-item">
+                    <h2>Priorización</h2>
+                    <p>Triaje automático</p>
+                </div>
+                <div class="metrica-item">
+                    <h2>Actuación</h2>
+                    <p>Agentes y rutas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CALCULADORA DE AHORRO PREVENTIVO -->
+        <section id="solucion" class="calculadora-seccion">
+            <div class="contenedor">
+                <!-- Caja superior: datos de entrada y deslizador -->
+                <div class="calc-caja">
+                    <span class="calc-etiqueta">SIMULADOR</span>
+                    <h2>Calculadora de ahorro preventivo</h2>
+
+                    <div class="calc-entradas">
+                        <div class="campo-grupo">
+                            <label for="km-red">Km de red viaria</label>
+                            <input type="number" id="km-red" value="3208" min="1" step="1" oninput="calcularAhorro()">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="presupuesto">Presupuesto anual de conservación (€)</label>
+                            <input type="number" id="presupuesto" value="5197000" min="0" step="1000" oninput="calcularAhorro()">
+                        </div>
+                    </div>
+
+                    <div class="campo-slider">
+                        <div class="slider-cabecera">
+                            <label for="porcentaje-danos">Daños detectados a tiempo</label>
+                            <span id="valor-porcentaje" class="valor-porcentaje">60 %</span>
+                        </div>
+                        <input type="range" id="porcentaje-danos" value="60" min="0" max="100" step="1" oninput="calcularAhorro()">
+                    </div>
+
+                    <p class="calc-supuestos">
+                        Reparar a tiempo cuesta entre 4 y 10 veces menos que reconstruir y RODALTY permite ahorrar hasta un 40 % en conservación.
+                    </p>
+                </div>
+
+                <!-- Caja inferior: resultados calculados -->
+                <div class="calc-caja calc-resultados">
+                    <div class="resultados-grid">
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Ahorro estimado al año</span>
+                            <div id="ahorro-anual" class="resultado-valor amarillo-destacado">1.247.280 €</div>
+                        </div>
+
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Reconstrucciones evitadas al año</span>
+                            <div id="reconstrucciones-evitadas" class="resultado-valor amarillo-destacado">231</div>
+                        </div>
+
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Ahorro por km</span>
+                            <div id="ahorro-km" class="resultado-valor blanco-destacado">389 €</div>
+                        </div>
+
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Retorno sobre el plan Institucional</span>
+                            <div id="retorno-plan" class="resultado-valor verde-destacado">×13,9</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer id="contacto" class="footer">
+        <div class="contenedor footer-contenido">
+            <p><strong>Rodalty SaaS</strong> — Conservación inteligente de infraestructuras.</p>
+            <p class="copyright">© 2026 Proyecto Académico de Ingeniería. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script sencillo para cambiar la imagen del visor -->
+    <script>
+        function cambiarCamara(rutaImagen, descripcion, botonPulsado) {
+            document.getElementById('imagen-camara').src = rutaImagen;
+            document.getElementById('texto-camara').textContent = descripcion;
+
+            let botones = document.querySelectorAll('.btn-camara');
+            botones.forEach(btn => btn.classList.remove('activo'));
+            botonPulsado.classList.add('activo');
+        }
+    </script>
+
+    <!-- Función sencilla para calcular el ahorro preventivo en tiempo real -->
+    <script>
+        function calcularAhorro() {
+            // 1. Leer valores de entrada (si están vacíos o negativos, usamos 0)
+            let km = parseFloat(document.getElementById('km-red').value) || 0;
+            let presupuesto = parseFloat(document.getElementById('presupuesto').value) || 0;
+            let pct = parseFloat(document.getElementById('porcentaje-danos').value) || 0;
+
+            if (km < 0) km = 0;
+            if (presupuesto < 0) presupuesto = 0;
+
+            // Mostrar el porcentaje elegido junto al deslizador
+            document.getElementById('valor-porcentaje').textContent = pct + ' %';
+
+            // 2. Cálculos principales (con pct = 60%, ahorra el 24% del presupuesto: 0.40 * (pct / 100))
+            let fraccionAhorro = (pct / 100) * 0.40;
+            let ahorroAnual = presupuesto * fraccionAhorro;
+
+            // Ahorro por km (redondeado al euro más cercano)
+            let ahorroPorKm = km > 0 ? Math.round(ahorroAnual / km) : 0;
+
+            // Reconstrucciones evitadas al año (proporcional a km y al porcentaje detectado)
+            let reconstrucciones = Math.round(km * 0.12 * (pct / 100));
+
+            // Retorno sobre el plan Institucional (referencia base de 89.732 € al 60%)
+            let costePlanBase = 89732;
+            let retorno = ahorroAnual / costePlanBase;
+
+            // 3. Escribir los resultados formateados en español (puntos para miles, coma para decimales)
+            document.getElementById('ahorro-anual').textContent =
+                Math.round(ahorroAnual).toLocaleString('es-ES') + ' €';
+
+            document.getElementById('reconstrucciones-evitadas').textContent =
+                reconstrucciones.toLocaleString('es-ES');
+
+            document.getElementById('ahorro-km').textContent =
+                ahorroPorKm.toLocaleString('es-ES') + ' €';
+
+            document.getElementById('retorno-plan').textContent =
+                '×' + retorno.toFixed(1).replace('.', ',');
+        }
+
+        // Ejecutar una vez al cargar la página para sincronizar los valores iniciales
+        calcularAhorro();
+    </script>
+
+</body>
+</html>

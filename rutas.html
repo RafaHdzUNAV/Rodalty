@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodalty | Planificador de Rutas y Reparaciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="index.html" class="logo">
+                <img src="LogoRodalty.png" alt="Logo de RODALTY">
+            </a>
+            
+            <nav class="menu">
+                <a href="index.html#inicio">Inicio</a>
+                <a href="index.html#solucion">Simulador</a>
+                <a href="rutas.html" style="color: var(--color-primario); font-weight: 600;">Mapa y rutas</a>
+            </nav>
+
+            <a href="index.html#contacto" class="btn btn-primario">Mi cuenta</a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <!-- SECCIÓN SUPERIOR: MAPA DE ESPAÑA Y TABLA DE INCIDENCIAS -->
+        <section class="hero" style="padding: 50px 0;">
+            <div class="contenedor">
+                <span class="etiqueta">Planificación GIS — Red Nacional</span>
+                <h1 style="font-size: 2rem; margin-bottom: 10px;">Mapa de incidencias y triaje de daños</h1>
+                <p style="color: var(--color-texto-suave); margin-bottom: 30px;">
+                    Selecciona las incidencias geolocalizadas para optimizar el itinerario de las cuadrillas y estimar el presupuesto.
+                </p>
+
+                <div class="hero-grid" style="align-items: stretch;">
+                    
+                    <!-- Columna Izquierda: Mapa de España -->
+                    <div class="hero-visual" style="flex: 1 1 46%;">
+                        <div class="tarjeta-panel" style="height: 100%; display: flex; flex-direction: column;">
+                            <div class="panel-cabecera" style="justify-content: space-between;">
+                                <span style="font-size: 0.82rem; font-weight: 600; color: var(--color-texto-suave);">MAPA DE CALOR VIAL</span>
+                                <span class="indicador-vivo">● 5 INCIDENCIAS ACTIVAS</span>
+                            </div>
+                            <div class="visor-camara" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                                <img src="mapa-espana.jpg" alt="Mapa de España con incidencias" style="height: 310px; object-fit: contain; background: #fff;">
+                                <div class="info-camara">
+                                    <span>Cobertura nacional: Corredores principales (A-1, A-2, A-3, A-4)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Tabla de Incidencias -->
+                    <div class="hero-texto" style="flex: 1 1 54%;">
+                        <div class="tarjeta-panel" style="height: 100%;">
+                            <div class="panel-cabecera" style="justify-content: space-between;">
+                                <span style="font-size: 0.82rem; font-weight: 600; color: var(--color-texto-suave);">INVENTARIO DE DAÑOS DETECTADOS</span>
+                                <span style="font-size: 0.78rem; color: var(--color-texto-suave);">Datos RDD2022 / GIS</span>
+                            </div>
+                            <div style="overflow-x: auto;">
+                                <table class="tabla-rodalty">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Latitud</th>
+                                            <th>Longitud</th>
+                                            <th>Tipo de Daño</th>
+                                            <th>Costo Est.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>101</strong></td>
+                                            <td>40.4168</td>
+                                            <td>-3.7038</td>
+                                            <td><span class="badge-dano">Bache</span></td>
+                                            <td><strong>450 €</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>102</strong></td>
+                                            <td>41.3851</td>
+                                            <td>2.1734</td>
+                                            <td><span class="badge-dano">Cocodrilo</span></td>
+                                            <td><strong>1.200 €</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>103</strong></td>
+                                            <td>39.4699</td>
+                                            <td>-0.3763</td>
+                                            <td><span class="badge-dano">Transversal</span></td>
+                                            <td><strong>300 €</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>104</strong></td>
+                                            <td>37.3891</td>
+                                            <td>-5.9845</td>
+                                            <td><span class="badge-dano">Longitudinal</span></td>
+                                            <td><strong>380 €</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>105</strong></td>
+                                            <td>43.2630</td>
+                                            <td>-2.9350</td>
+                                            <td><span class="badge-dano">Bache</span></td>
+                                            <td><strong>520 €</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INFERIOR: GENERADOR DE RUTA -->
+        <section class="calculadora-seccion" style="padding-top: 40px;">
+            <div class="contenedor">
+                
+                <!-- Caja superior: Selectores de ruta -->
+                <div class="calc-caja">
+                    <span class="calc-etiqueta">OPTIMIZADOR DE CUADRILLAS</span>
+                    <h2>Generar ruta de reparación</h2>
+
+                    <div class="grid-rutas-selects">
+                        <div class="campo-grupo">
+                            <label for="parada1">Parada 1 (Origen)</label>
+                            <select id="parada1" onchange="calcularRuta()">
+                                <option value="">-- Sin asignar --</option>
+                                <option value="101">ID 101 (Bache)</option>
+                                <option value="102">ID 102 (Cocodrilo)</option>
+                                <option value="103">ID 103 (Transversal)</option>
+                                <option value="104">ID 104 (Longitudinal)</option>
+                                <option value="105">ID 105 (Bache)</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="parada2">Parada 2</label>
+                            <select id="parada2" onchange="calcularRuta()">
+                                <option value="">-- Sin asignar --</option>
+                                <option value="101">ID 101 (Bache)</option>
+                                <option value="102">ID 102 (Cocodrilo)</option>
+                                <option value="103">ID 103 (Transversal)</option>
+                                <option value="104">ID 104 (Longitudinal)</option>
+                                <option value="105">ID 105 (Bache)</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="parada3">Parada 3</label>
+                            <select id="parada3" onchange="calcularRuta()">
+                                <option value="">-- Sin asignar --</option>
+                                <option value="101">ID 101 (Bache)</option>
+                                <option value="102">ID 102 (Cocodrilo)</option>
+                                <option value="103">ID 103 (Transversal)</option>
+                                <option value="104">ID 104 (Longitudinal)</option>
+                                <option value="105">ID 105 (Bache)</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="parada4">Parada 4 (Destino)</label>
+                            <select id="parada4" onchange="calcularRuta()">
+                                <option value="">-- Sin asignar --</option>
+                                <option value="101">ID 101 (Bache)</option>
+                                <option value="102">ID 102 (Cocodrilo)</option>
+                                <option value="103">ID 103 (Transversal)</option>
+                                <option value="104">ID 104 (Longitudinal)</option>
+                                <option value="105">ID 105 (Bache)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                        <p class="calc-supuestos">
+                            El cálculo se actualiza automáticamente al elegir cada parada mediante distancia euclidiana.
+                        </p>
+                        <button type="button" class="btn btn-primario" style="border: none; cursor: pointer;" onclick="calcularRuta()">
+                            Recalcular Ruta
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Caja inferior: Resultados -->
+                <div class="calc-caja calc-resultados">
+                    <div class="resultados-grid">
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Presupuesto total de reparación</span>
+                            <div id="resultado-costo" class="resultado-valor verde-destacado">0 €</div>
+                        </div>
+
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Distancia total de desplazamiento</span>
+                            <div id="resultado-distancia" class="resultado-valor amarillo-destacado">0 km</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+            <p><strong>Rodalty SaaS</strong> — Conservación inteligente de infraestructuras.</p>
+            <p class="copyright">© 2026 Proyecto Académico de Ingeniería. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Enlace al archivo JavaScript separado -->
+    <script src="rutas.js"></script>
+
+</body>
+</html>

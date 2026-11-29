@@ -1,0 +1,501 @@
+/* 1. VARIABLES DE COLOR Y TIPOGRAFÍA */
+:root {
+    --color-primario: #2563eb;       /* Azul tecnológico para botones y acentos */
+    --color-primario-oscuro: #1d4ed8;/* Azul más oscuro al pasar el ratón (hover) */
+    --color-fondo: #f8fafc;          /* Gris muy claro para el fondo general */
+    --color-blanco: #ffffff;
+    --color-texto: #0f172a;          /* Azul casi negro para lectura cómoda */
+    --color-texto-suave: #475569;    /* Gris pizarra para subtítulos y párrafos */
+    --color-borde: #e2e8f0;
+    --fuente-principal: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 2. RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 3. BARRA DE NAVEGACIÓN (HEADER) */
+.navbar {
+    background-color: var(--color-blanco);
+    border-bottom: 1px solid var(--color-borde);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 46px;        
+    width: auto;         
+    display: block;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--color-texto-suave);
+    margin: 0 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.menu a:hover {
+    color: var(--color-primario);
+}
+
+/* 4. BOTONES REUTILIZABLES */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.btn-primario {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+.btn-primario:hover {
+    background-color: var(--color-primario-oscuro);
+}
+
+.btn-secundario {
+    background-color: var(--color-blanco);
+    color: var(--color-texto);
+    border: 1px solid var(--color-borde);
+}
+
+.btn-secundario:hover {
+    background-color: #f1f5f9;
+}
+
+/* 5. SECCIÓN HERO (#inicio) */
+.hero {
+    padding: 80px 0;
+    background-color: var(--color-blanco);
+}
+
+.hero-grid {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-texto {
+    flex: 1 1 54%;
+    min-width: 0;
+}
+
+.hero-visual {
+    flex: 0 1 44%;
+    min-width: 0;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #dbeafe;
+    color: var(--color-primario);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.hero-texto h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-texto p {
+    color: var(--color-texto-suave);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.hero-botones {
+    display: flex;
+    gap: 15px;
+}
+
+/* Ventana del visor de cámaras */
+.tarjeta-panel {
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.panel-cabecera {
+    background-color: #e2e8f0;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.camaras-botones {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+.btn-camara {
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    color: var(--color-texto-suave);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.btn-camara:hover {
+    border-color: var(--color-primario);
+    color: var(--color-primario);
+}
+
+.btn-camara.activo {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    border-color: var(--color-primario);
+}
+
+.visor-camara {
+    padding: 14px;
+    background-color: var(--color-fondo);
+}
+
+.visor-camara img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    display: block;
+    border: 1px solid var(--color-borde);
+}
+
+.info-camara {
+    margin-top: 10px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--color-texto);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.indicador-vivo {
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+/* 6. SECCIÓN DE MÉTRICAS */
+.metricas {
+    background-color: #0f172a;
+    color: var(--color-blanco);
+    padding: 40px 0;
+}
+
+.metricas-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    gap: 20px;
+}
+
+.metrica-item h2 {
+    color: #60a5fa;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.metrica-item p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+}
+
+/* 7. CALCULADORA Y PLANIFICADOR DE RUTAS */
+.calculadora-seccion {
+    padding: 70px 0;
+    background-color: var(--color-fondo);
+}
+
+.calc-caja {
+    background-color: #0b111a;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 32px;
+    color: var(--color-blanco);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.calc-resultados {
+    margin-top: 20px;
+}
+
+.calc-etiqueta {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #60a5fa;
+    margin-bottom: 8px;
+}
+
+.calc-caja h2 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--color-blanco);
+}
+
+.calc-entradas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0; /* Evita que el contenedor crezca más de la cuenta */
+}
+
+.campo-grupo label,
+.slider-cabecera label {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+.campo-grupo input[type="number"] {
+    background-color: #16202e;
+    border: 1px solid #2a394d;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--color-blanco);
+    font-size: 1.05rem;
+    font-family: var(--fuente-principal);
+}
+
+.campo-grupo input[type="number"]:focus {
+    outline: none;
+    border-color: #60a5fa;
+}
+
+.campo-slider {
+    margin-bottom: 22px;
+}
+
+.slider-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.valor-porcentaje {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-blanco);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #60a5fa;
+    cursor: pointer;
+}
+
+.calc-supuestos {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+.resultados-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 36px;
+}
+
+.resultado-titulo {
+    display: block;
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.resultado-valor {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.amarillo-destacado {
+    color: #60a5fa;
+}
+
+.blanco-destacado {
+    color: var(--color-blanco);
+}
+
+.verde-destacado {
+    color: #4ade80;
+}
+
+/* 8. ESTILOS PARA TABLA DE INCIDENCIAS Y SELECTORES DE RUTA */
+.tabla-rodalty {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background-color: var(--color-blanco);
+}
+
+.tabla-rodalty th {
+    background-color: #f1f5f9;
+    color: var(--color-texto);
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-rodalty td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-texto-suave);
+}
+
+.tabla-rodalty tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-rodalty tr:hover td {
+    background-color: #f8fafc;
+}
+
+.badge-dano {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background-color: #dbeafe;
+    color: var(--color-primario);
+}
+
+.grid-rutas-selects {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.campo-grupo select {
+    width: 100%;
+    max-width: 100%;
+    background-color: #16202e;
+    border: 1px solid #2a394d;
+    border-radius: 8px;
+    padding: 10px 10px;
+    color: var(--color-blanco);
+    font-size: 0.88rem;
+    font-family: var(--fuente-principal);
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+.campo-grupo select:focus {
+    outline: none;
+    border-color: #60a5fa;
+}
+
+/* 9. PIE DE PÁGINA (FOOTER) */
+.footer {
+    background-color: var(--color-blanco);
+    border-top: 1px solid var(--color-borde);
+    padding: 30px 0;
+    text-align: center;
+}
+
+.footer-contenido p {
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+/* 10. DISEÑO RESPONSIVE */
+@media (max-width: 768px) {
+    .menu {
+        display: none;
+    }
+
+    .hero-grid,
+    .metricas-grid,
+    .tarjetas-grid {
+        flex-direction: column;
+    }
+
+    .hero-visual {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .hero-texto h1 {
+        font-size: 2rem;
+    }
+
+    .grid-rutas-selects {
+        grid-template-columns: 1fr;
+    }
+}
