@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodalty | Triaje de Incidencias</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="index.html" class="logo">
+                <img src="LogoRodalty.png" alt="Logo de RODALTY">
+            </a>
+
+            <nav class="menu">
+                <a href="index.html#inicio">Inicio</a>
+                <a href="triaje.html" style="color: var(--color-primario); font-weight: 600;">Triaje</a>
+                <a href="rutas.html">Mapa y rutas</a>
+            </nav>
+
+            <a href="index.html#contacto" class="btn btn-primario">Mi cuenta</a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <!-- SECCIÓN SUPERIOR: FILTROS, IMAGEN Y TABLA DE INCIDENCIAS -->
+        <section class="hero" style="padding: 50px 0;">
+            <div class="contenedor">
+                <span class="etiqueta">Ministerio de Transportes - Madrid</span>
+                <h1 style="font-size: 2rem; margin-bottom: 10px;">Triaje de incidencias</h1>
+                <p style="color: var(--color-texto-suave); margin-bottom: 30px;">
+                    Filtra las incidencias que han grabado las cámaras, pulsa «Ver» para ver su imagen y mándala a una cuadrilla.
+                </p>
+
+                <!-- Caja de filtros -->
+                <div class="calc-caja" style="margin-bottom: 30px;">
+                    <span class="calc-etiqueta">FILTROS</span>
+                    <h2>Filtrar y ordenar incidencias</h2>
+
+                    <div class="grid-rutas-selects">
+                        <div class="campo-grupo">
+                            <label for="filtro-gravedad">Gravedad</label>
+                            <select id="filtro-gravedad" onchange="mostrarIncidencias()">
+                                <option value="Todas">Todas</option>
+                                <option value="Crítico">Crítico</option>
+                                <option value="Moderado">Moderado</option>
+                                <option value="Leve">Leve</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="filtro-tipo">Tipo de daño</label>
+                            <select id="filtro-tipo" onchange="mostrarIncidencias()">
+                                <option value="Todos">Todos</option>
+                                <option value="Bache">Bache</option>
+                                <option value="Grieta longitudinal">Grieta longitudinal</option>
+                                <option value="Grieta transversal">Grieta transversal</option>
+                                <option value="Piel de cocodrilo">Piel de cocodrilo</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="filtro-carretera">Ubicación</label>
+                            <select id="filtro-carretera" onchange="mostrarIncidencias()">
+                                <option value="Todas">Todas</option>
+                                <option value="A-42">A-42</option>
+                                <option value="M-30">M-30</option>
+                                <option value="M-40">M-40</option>
+                                <option value="M-50">M-50</option>
+                                <option value="N-II">N-II</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="orden">Ordenar por</label>
+                            <select id="orden" onchange="mostrarIncidencias()">
+                                <option value="mas-grave">Más grave primero</option>
+                                <option value="menos-grave">Menos grave primero</option>
+                                <option value="mas-reciente">Más reciente primero</option>
+                                <option value="mas-antigua">Más antigua primero</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="calc-supuestos">
+                        La tabla se actualiza automáticamente al cambiar cada filtro.
+                    </p>
+                </div>
+
+                <div class="hero-grid" style="align-items: stretch;">
+
+                    <!-- Columna Izquierda: Imagen de la incidencia -->
+                    <div class="hero-visual" style="flex: 1 1 46%;">
+                        <div class="tarjeta-panel" style="height: 100%;">
+                            <div class="panel-cabecera" style="justify-content: space-between;">
+                                <span style="font-size: 0.82rem; font-weight: 600; color: var(--color-texto-suave);">IMAGEN DE LA CÁMARA</span>
+                                <span id="texto-criticas" class="indicador-vivo">● 0 CRÍTICAS SIN ASIGNAR</span>
+                            </div>
+                            <div class="visor-camara">
+                                <img id="foto-incidencia" src="incidencias/inc01.jpg" alt="Imagen de la incidencia grabada por la cámara" style="height: 300px;">
+                                <div class="info-camara">
+                                    <span id="info-foto">Pulsa «Ver» en una incidencia</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Tabla de incidencias -->
+                    <div class="hero-texto" style="flex: 1 1 54%;">
+                        <div class="tarjeta-panel" style="height: 100%;">
+                            <div class="panel-cabecera" style="justify-content: space-between;">
+                                <span style="font-size: 0.82rem; font-weight: 600; color: var(--color-texto-suave);">INCIDENCIAS DETECTADAS</span>
+                                <span id="texto-mostradas" style="font-size: 0.78rem; color: var(--color-texto-suave);">0 mostradas</span>
+                            </div>
+                            <div style="overflow: auto; max-height: 360px;">
+                                <table class="tabla-rodalty">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Ubicación</th>
+                                            <th>Tipo de Daño</th>
+                                            <th>Gravedad</th>
+                                            <th>Estado</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <!-- Las filas las escribe triaje.js -->
+                                    <tbody id="cuerpo-tabla"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INFERIOR: ASIGNAR CUADRILLA -->
+        <section class="calculadora-seccion" style="padding-top: 40px;">
+            <div class="contenedor">
+
+                <!-- Caja superior: elegir cuadrilla -->
+                <div class="calc-caja">
+                    <span class="calc-etiqueta">ASIGNACIÓN</span>
+                    <h2>Mandar la incidencia a una cuadrilla</h2>
+
+                    <div class="grid-rutas-selects">
+                        <div class="campo-grupo">
+                            <label for="cuadrilla">Cuadrilla</label>
+                            <select id="cuadrilla">
+                                <option value="Cuadrilla Norte">Cuadrilla Norte</option>
+                                <option value="Cuadrilla Sur">Cuadrilla Sur</option>
+                                <option value="Cuadrilla Este">Cuadrilla Este</option>
+                                <option value="Cuadrilla Oeste">Cuadrilla Oeste</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                        <p id="mensaje" class="calc-supuestos">
+                            Primero pulsa «Ver» en una incidencia de la tabla.
+                        </p>
+                        <button type="button" class="btn btn-primario" style="border: none; cursor: pointer;" onclick="asignarCuadrilla()">
+                            Asignar cuadrilla
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Caja inferior: datos de la incidencia elegida -->
+                <div class="calc-caja calc-resultados">
+                    <div class="resultados-grid">
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Incidencia seleccionada</span>
+                            <div id="resultado-incidencia" class="resultado-valor blanco-destacado">-</div>
+                        </div>
+
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Nota de gravedad (0-100)</span>
+                            <div id="resultado-nota" class="resultado-valor amarillo-destacado">-</div>
+                        </div>
+
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Fecha y hora de detección</span>
+                            <div id="resultado-fecha" class="resultado-valor blanco-destacado">-</div>
+                        </div>
+
+                        <div class="resultado-item">
+                            <span class="resultado-titulo">Estado</span>
+                            <div id="resultado-estado" class="resultado-valor verde-destacado">-</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+            <p><strong>Rodalty SaaS</strong> — Conservación inteligente de infraestructuras.</p>
+            <p class="copyright">© 2026 Proyecto Académico de Ingeniería. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Enlace al archivo JavaScript separado -->
+    <script src="triaje.js"></script>
+
+</body>
+</html>
